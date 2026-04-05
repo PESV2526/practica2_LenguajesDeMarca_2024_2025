@@ -1,0 +1,38 @@
+.contenedor {
+    width: 50%;
+    margin: auto;
+}
+.errores {
+    font-size: small;
+    color: red;
+}
+
+.divformulariopadre{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: 1px solid grey;
+    border-radius: 15px;
+    margin: 1%;
+    padding-bottom: 2rem;
+    background-color: #d4c4a16c;
+}
+
+.form{
+    width: 100%;
+}
+
+.form h1{
+    text-align: left;
+    font-size: 2.5rem;
+    padding: 1%;
+    margin: 0;
+    color: #1E3A5F;
+}
+
+.form p{
+    text-align: right;
+    font-size: 1.5rem;
+    padding: 1%;
+    margin: 0;
+}

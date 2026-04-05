@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nosotros</title>
+    <link rel="stylesheet" href="../style.css">
+    
+    <style>
+        .historia,
+        .mision,
+        .vision {
+            display: flex;
+            border: solid gray;
+            border-radius: 15px;
+            margin: 3rem;
+            padding: 2rem;
+            font-size: 2.5rem;
+        }
+
+        .historia h2,
+        .vision h2,
+        .mision h2 {
+            font-size: 2.5rem;
+        }
+
+        .historia p,
+        .vision p,
+        .mision p {
+            font-size: 1.5rem;
+            text-align: right;
+
+        }
+
+
+        .imagenInicio img {
+            width: 100%;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="header-container"></div>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            fetch('../componentes/cabecera.html')
+                .then(response => {
+                    if (!response.ok) {
+                        throw new Error('Network response was not ok ' + response.statusText);
+                    }
+                    return response.text();
+                })
+                .then(data => {
+                    document.getElementById('header-container').innerHTML = data;
+                })
+                .catch(error => console.error('Error al cargar la cabecera:', error));
+        });
+    </script>
+
+    <div class="historia">
+        <h2>Excelencia en Productos y Servicios desde 1223</h2>
+        <div>
+            <p>La calidad es el sello distintivo de Renn Farwind. Cada artículo que vendemos es seleccionado
+                cuidadosamente y elaborado con los mejores materiales. Nos esforzamos por superar las expectativas
+                en
+                cada interacción, desde la atención al cliente hasta la entrega final.</p>
+        </div>
+    </div>
+
+    <div class="mision">
+        <h2>Nuestra Misión: <br>Un Compromiso con la Excelencia y la Diversidad</h2>
+        <div>
+            <p>Nos dedicamos a ofrecer productos y servicios excepcionales, construyendo un futuro sostenible e
+                inclusivo.
+            </p>
+            <p>Nos esforzamos por crear un mundo mejor a través de productos y servicios excepcionales, prácticas éticas y un compromiso inquebrantable con la diversidad.</p>
+        </div>
+    </div>
+
+    <div class="vision">
+        <h2>Un Legado de Excelencia: La Visión de Renn Farwind</h2>
+        <div>
+            <p>Nos esforzamos por ser un faro de innovación y un modelo de prácticas comerciales responsables.</p>
+            <p>Visualizamos un mundo donde la calidad, la diversidad y la sostenibilidad convergen en armonía.</p>
+        </div>
+    </div>
+    <div id="footer-container"></div>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            fetch('../componentes/pie.html')
+                .then(response => {
+                    if (!response.ok) {
+                        throw new Error('Network response was not ok ' + response.statusText);
+                    }
+                    return response.text();
+                })
+                .then(data => {
+                    document.getElementById('footer-container').innerHTML = data;
+                })
+                .catch(error => console.error('Error al cargar el pie de página:', error));
+        });
+        document.getElementById('menu_btn').addEventListener('click', function () {
+            const navMenu = document.querySelector('nav ul');
+            navMenu.style.display = navMenu.style.display === 'flex' ? 'none' : 'flex';
+        });
+    </script>
+</body>
+
+</html>

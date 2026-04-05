@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Productos</title>
+    <link rel="stylesheet" href="../style.css">
+    <style>
+        .productos {
+            border-radius: 8px;
+            display: flex;
+            flex-wrap: nowrap;
+            justify-content: center;
+            height: 360px;
+        }
+
+        .pocion,
+        .ingrediente,
+        .armadura,
+        .espada,
+        .glifo,
+        .aceite {
+            text-align: center;
+            margin-right: 1rem;
+            font-size: 16px;
+            font-weight: 500;
+            border: 3px grey solid;
+            padding: 0.5rem;
+        }
+
+
+        .pocion {
+            background: linear-gradient(to bottom, #C9A227, #6A1B9A);
+            border-radius: 10px;
+        }
+    
+        .ingrediente {
+            background: linear-gradient(to bottom, #1E3A5F, #FF7F00);
+            border-radius: 10px;
+        }
+
+        .armadura {
+            background: linear-gradient(to bottom, #5A3E26, #A8D5BA);
+            border-radius: 10px;
+        }
+
+        .espada {
+            background: linear-gradient(to bottom, #D4C4A1, #003366);
+            border-radius: 10px;
+        }
+
+        .glifo {
+            background: linear-gradient(to bottom, #1A1A1A, #FFFFFF);
+            border-radius: 10px;
+        }
+
+        .aceite {
+            background: linear-gradient(to bottom, #007f5f, #FF6F61);
+            border-radius: 10px;
+        }
+
+        .productos img {
+            width: 200px;
+            height: 200px;
+            margin-top: 2rem;
+        }
+
+        a {
+            text-decoration: none;
+            color: black;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="header-container"></div>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            fetch('../componentes/cabecera.html')
+                .then(response => {
+                    if (!response.ok) {
+                        throw new Error('Network response was not ok ' + response.statusText);
+                    }
+                    return response.text();
+                })
+                .then(data => {
+                    document.getElementById('header-container').innerHTML = data;
+                })
+                .catch(error => console.error('Error al cargar la cabecera:', error));
+        });
+    </script>
+
+    <div class="productos">
+        <div class="pocion"><a href="#">
+                <img src="/media/img/pociones/pocion.png" alt="Poción">
+                <h3>POCIONES</h3>
+            </a>
+        </div>
+        <div class="ingrediente"><a href="#">
+                <img src="/media/img/ingredientesAlquimia/flor.png" alt="Ingredientes">
+                <h3>INGREDIENTES</h3>
+            </a>
+        </div>
+        <div class="armadura"><a href="#">
+                <img src="/media/img/armadura/armadura.png" alt="Armaduras">
+                <h3>ARMADURAS</h3>
+            </a>
+        </div>
+        <div class="espada"><a href="#">
+                <img src="/media/img/espadas/espada.png" alt="Espadas">
+                <h3>ESPADAS</h3>
+            </a>
+        </div>
+        <div class="glifo"><a href="#">
+                <img src="/media/img/glifos/glifo.png" alt="Glifos">
+                <h3>GLIFOS</h3>
+            </a>
+        </div>
+        <div class="aceite"><a href="#">
+                <img src="/media/img/aceites/aceite.png" alt="Aceites">
+                <h3>ACEITES</h3>
+            </a>
+        </div>
+    </div>
+    <div><p>*Las imágenes de esta sección están inspiradas en objetos del juego The Witcher 3. Han sido creadas a través de https://leonardo.ai/.</p></div>
+
+    <div id="footer-container"></div>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            fetch('../componentes/pie.html')
+                .then(response => {
+                    if (!response.ok) {
+                        throw new Error('Network response was not ok ' + response.statusText);
+                    }
+                    return response.text();
+                })
+                .then(data => {
+                    document.getElementById('footer-container').innerHTML = data;
+                })
+                .catch(error => console.error('Error al cargar el pie de página:', error));
+        });
+
+        document.getElementById('menu_btn').addEventListener('click', function () {
+            const navMenu = document.querySelector('nav ul');
+            navMenu.style.display = navMenu.style.display === 'flex' ? 'none' : 'flex';
+        });
+    </script>
+</body>
+
+</html>

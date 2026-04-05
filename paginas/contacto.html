@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contacto</title>
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="styleFormulario.css">
+    <script>
+        function Validar(event) {
+            var aux = true;
+
+            // Limpiar observaciones de error
+            document.getElementById('nombreError').textContent = '';
+            document.getElementById('emailError').textContent = '';
+            document.getElementById('terminosError').textContent = '';
+            document.getElementById('apellidosError').textContent = '';
+            document.getElementById('comentarioError').textContent = '';
+
+            // Obtener valores de los campos
+            const nombre = document.getElementById('nombre').value;
+            const apellidos = document.getElementById('apellidos').value;
+            const email = document.getElementById('email').value;
+            const comentario = document.getElementById('comentario').value;
+            const terminosAceptados = document.querySelector('input[name="terminos"]:checked').value;
+            const terminosError = document.getElementById('terminosError');
+
+            // Validar Nombre
+            if (nombre == "") {
+                document.getElementById('nombreError').textContent = 'El nombre es un campo requerido.';
+                aux = false;
+            } else if (!/^[a-zA-Z]+$/.test(nombre)) {
+                document.getElementById('nombreError').textContent = 'El nombre solo puede contener caracteres alfabéticos.';
+                aux = false;
+            }
+
+            // Validar Apellidos
+            if (apellidos == "") {
+                document.getElementById('apellidosError').textContent = 'Los apellidos es un campo requerido.';
+                aux = false;
+            } else if (!/^[a-zA-Z]+$/.test(apellidos)) {
+                document.getElementById('apellidosError').textContent = 'Los apellidos solo pueden contener caracteres alfabéticos.';
+                aux = false;
+            }
+
+            // Validar Email
+            if (email == "") {
+                document.getElementById('emailError').textContent = 'El email es un campo requerido.';
+                aux = false;
+            } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+                document.getElementById('emailError').textContent = 'El email no tiene un formato válido.';
+                aux = false;
+            }
+
+            // Validar Comentario
+            if (comentario.length > 300) {
+                document.getElementById('comentarioError').textContent = 'El comentario no debe superar los 300 caracteres.';
+                aux = false;
+            }
+
+            // Validar Términos
+            if (terminosAceptados === 'no') {
+                event.preventDefault();
+                terminosError.textContent = 'Debe aceptar los términos para continuar.';
+                terminosError.style.color = 'red';
+                aux = false;
+            } else {
+                terminosError.textContent = '';
+            }
+
+            if (aux == true) {
+                alert("Atención: Los datos van a ser enviados");
+            } else {
+                alert("No se ha enviado ningún valor");
+            }
+            return aux;
+        }
+    </script>
+</head>
+
+<body>
+    <div id="header-container"></div>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            fetch('../componentes/cabecera.html')
+                .then(response => {
+                    if (!response.ok) {
+                        throw new Error('Network response was not ok ' + response.statusText);
+                    }
+                    return response.text();
+                })
+                .then(data => {
+                    document.getElementById('header-container').innerHTML = data;
+                })
+                .catch(error => console.error('Error al cargar la cabecera:', error));
+        });
+    </script>
+
+    <div class="form">
+        <h1>¿Tienes alguna duda?</h1>
+        <div>
+            <p>Nuestro equipo esta más que dispuesto a saber tu opinión.</p>
+        </div>
+    </div>
+
+    <div class="divformulariopadre">
+        <form id="form1" action="#" method="post" onsubmit="return Validar(event)">
+            <div>
+                <p>
+                    <label for="nombre">Nombre:</label>
+                    <input type="text" id="nombre" name="nombre" size="30">
+                    <br />
+                    <span id="nombreError" class="errores"></span>
+                </p>
+
+                <p>
+                    <label for="apellidos">Apellidos:</label>
+                    <input type="text" id="apellidos" name="apellidos" size="30">
+                    <br />
+                    <span id="apellidosError" class="errores"></span>
+                </p>
+
+                <p>
+                    <label for="email">Email:</label>
+                    <input type="text" id="email" name="email" size="20">
+                    <br>
+                    <span id="emailError" class="errores"></span>
+                </p>
+
+                <p>
+                    <label for="temasdeinteres">Temas de Interes</label>
+                    <select name="temasinteres" id="temasinteres" required>
+                        <option value="defa"></option>
+                        <option value="pociones">Pociones</option>
+                        <option value="hierbas">Hierbas</option>
+                        <option value="armaduras">Armaduras</option>
+                        <option value="armas">Armas</option>
+                        <option value="telas">Telas</option>
+                        <option value="joyas">Joyas</option>
+                    </select>
+                </p>
+
+                <p>
+                    ¿Acepta los términos del contrato de licencia de envío de información?
+                    <br>
+                    <label for="termino_si">Sí</label>
+                    <input type="radio" id="termino_si" name="terminos" value="si">
+                    <label for="terminos">No</label>
+                    <input type="radio" id="termino_no" name="terminos" value="no" checked>
+                    <span id="terminosError" class="errores"></span>
+                </p>
+
+                <p>
+                    <label for="comentario">Puedes dejarnos un comentario:</label>
+                    <br>
+                    <textarea id="comentario" name="comentario" rows="5" cols="30" wrap="soft"></textarea>
+                    <br />
+                    <span id="comentarioError" class="errores"></span>
+                </p>
+
+                <input type="submit" value="Enviar Datos">
+                &nbsp; &nbsp;
+                <input type="reset" value="Borrar Datos">
+            </div>
+        </form>
+    </div>
+    <div id="footer-container"></div>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            fetch('../componentes/pie.html')
+                .then(response => {
+                    if (!response.ok) {
+                        throw new Error('Network response was not ok ' + response.statusText);
+                    }
+                    return response.text();
+                })
+                .then(data => {
+                    document.getElementById('footer-container').innerHTML = data;
+                })
+                .catch(error => console.error('Error al cargar el pie de página:', error));
+        });
+
+        document.getElementById('menu_btn').addEventListener('click', function () {
+            const navMenu = document.querySelector('nav ul');
+            navMenu.style.display = navMenu.style.display === 'flex' ? 'none' : 'flex';
+        });
+    </script>
+</body>
+
+</html>

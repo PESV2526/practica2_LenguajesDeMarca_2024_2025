@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trabajo</title>
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="styleFormulario.css">
+
+    <script>
+        function Validar() {
+            var aux = true;
+
+            // Limpiar observacioness de error
+            document.getElementById('nombreError').textContent = '';
+            document.getElementById('dniError').textContent = '';
+            document.getElementById('apellidosError').textContent = '';
+            document.getElementById('emailError').textContent = '';
+            document.getElementById('cvError').textContent = '';
+
+            // Obtener valores de los campos
+            const nombre = document.getElementById('nombre').value;
+            const dni = document.getElementById('dni').value;
+            const apellidos = document.getElementById('apellidos').value;
+            const email = document.getElementById('email').value;
+            const cv = document.getElementById('cv').files[0];
+
+            // Validar Nombre
+            if (nombre == "") {
+                document.getElementById('nombreError').textContent = 'El nombre es un campo requerido.';
+                aux = false;
+            } else if (!/^[a-zA-Z]+$/.test(nombre)) {
+                document.getElementById('nombreError').textContent = 'El nombre solo puede contener caracteres alfabéticos.';
+                aux = false;
+            }
+
+            // Validar DNI/NIE
+            if (dni.length < 1) {
+                document.getElementById('dniError').textContent = 'El DNI es un campo requerido.';
+                aux = false;
+            } else if (!/^\d{8}[A-Z]$/.test(dni) && !/^[A-Z]\d{8}[A-Z]$/.test(dni)) {
+                document.getElementById('dniError').textContent = 'El DNI/NIE no tiene un formato válido.';
+                aux = false;
+            }
+
+            // Validar Apellidos
+            if (apellidos == "") {
+                document.getElementById('apellidosError').textContent = 'Los apellidos es un campo requerido.';
+                aux = false;
+            } else if (!/^[a-zA-Z]+$/.test(apellidos)) {
+                document.getElementById('apellidosError').textContent = 'Los apellidos solo pueden contener caracteres alfabéticos.';
+                aux = false;
+            }
+
+            // Validar Email
+            if (email == "") {
+                document.getElementById('emailError').textContent = 'El email es un campo requerido.';
+                aux = false;
+            } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+                document.getElementById('emailError').textContent = 'El email no tiene un formato válido.';
+                aux = false;
+            }
+
+            // Validar CV
+            if (!cv) {
+                document.getElementById('cvError').textContent = 'Debes añadir tu CV.';
+                aux = false;
+            } else if (cv.type !== 'application/pdf') {
+                document.getElementById('cvError').textContent = 'El CV debe estar en formato PDF.';
+                aux = false;
+            } else if (cv.size > 100 * 1024) {
+                document.getElementById('cvError').textContent = 'El CV no debe superar los 100KB.';
+                aux = false;
+            }
+
+            if (aux == true) {
+                alert("Atención: Los datos van a ser enviados");
+            }
+            else {
+                alert("No se ha enviado ningún valor");
+            }
+            return aux;
+        }
+    </script>
+</head>
+
+<body>
+
+    <div id="header-container"></div>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            fetch('../componentes/cabecera.html')
+                .then(response => {
+                    if (!response.ok) {
+                        throw new Error('Network response was not ok ' + response.statusText);
+                    }
+                    return response.text();
+                })
+                .then(data => {
+                    document.getElementById('header-container').innerHTML = data;
+                })
+                .catch(error => console.error('Error al cargar la cabecera:', error));
+        });
+    </script>
+
+    <div class="form">
+    <h1>Trabaja con Nosotros</h1>
+    <div>
+        <p>Si quieres formar parte de nuestro equipo, rellena el siguiente formulario y adjunta tu CV.</p>
+    </div>
+    </div>
+
+    <div class="divformulariopadre">
+        <form id="form1" action="#" method="post" onsubmit="return Validar()">
+            <div>
+                <p>
+                    <label for="nombre">Nombre:</label>
+                    <input type="text" id="nombre" name="nombre" size="30">
+                    <br />
+                    <span id="nombreError" class="errores"></span>
+                </p>
+
+                <p>
+                    <label for="apellidos">Apellidos:</label>
+                    <input type="text" id="apellidos" name="apellidos" size="30">
+                    <br>
+                    <span id="apellidosError" class="errores"></span>
+                </p>
+
+                <p>
+                    <label for="dni">Número DNI:</label>
+                    <input type="text" id="dni" name="dni" size="20">
+                    <br />
+                    <span id="dniError" class="errores"></span>
+                </p>
+
+                <p>
+                    <label for="email">Email:</label>
+                    <input type="text" id="email" name="email" size="20">
+                    <br>
+                    <span id="emailError" class="errores"></span>
+                </p>
+
+                <p>
+                    <label for="cv">Adjunta tu CV:<i>(Debe ser en formato PDF y no mayor a 100KB)</i></label>
+                    <input type="file" id="cv" name="cv">
+                    <br>
+                    <span id="cvError" class="errores"></span>
+                </p>
+
+                <input type="submit" value="Enviar Datos">
+                &nbsp; &nbsp;
+                <input type="reset" value="Borrar Datos">
+            </div>
+        </form>
+    </div>
+    <div id="footer-container"></div>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            fetch('../componentes/pie.html')
+                .then(response => {
+                    if (!response.ok) {
+                        throw new Error('Network response was not ok ' + response.statusText);
+                    }
+                    return response.text();
+                })
+                .then(data => {
+                    document.getElementById('footer-container').innerHTML = data;
+                })
+                .catch(error => console.error('Error al cargar el pie de página:', error));
+        });
+
+        document.getElementById('menu_btn').addEventListener('click', function () {
+            const navMenu = document.querySelector('nav ul');
+            navMenu.style.display = navMenu.style.display === 'flex' ? 'none' : 'flex';
+        });
+    </script>
+</body>
+
+</html>

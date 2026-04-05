@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inicio</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .intro {
+            color: rgb(0, 0, 0);
+            padding: 3rem;
+            padding-bottom: 0;
+            padding-top: 0;
+            display: flex;
+            border: solid 1px gray;
+            border-radius: 15px;
+            margin-bottom: 2rem;
+        }
+
+        .intro h1 {
+            color: #1E3A5F;
+            margin-right: 15rem;
+            font-size: 3rem;
+        }
+
+        .intro h2 {
+            font-size: 2rem;
+            color: #C9A227;
+        }
+
+        .intro p {
+            text-align: right;
+            font-size: 1.5rem;
+        }
+
+        .principio {
+            border: 1px solid gray;
+            border-radius: 8px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            padding: 5rem;
+            margin-bottom: 2rem;
+            padding-bottom: 0;
+            padding-top: 0;
+        }
+
+        .iconoPrincipio img {
+            width: 200px;
+            height: 200px;
+            margin: 20px;
+            border-radius: 50%;
+        }
+
+        .iconoPrincipio h5 {
+            text-align: center;
+            font-size: 1.5rem;
+        }
+
+        .politicaUnionPadre {
+            padding: 0.5rem;
+            background-color: #D4C4A1;
+            padding-bottom: 1rem;
+            border: 1px solid gray;
+        }
+
+        .politicaUnion {
+            background-color: white;
+            display: flex;
+            border: solid 1px gray;
+            border-radius: 15px;
+            margin: 1rem;
+            margin-top: 4rem;
+            margin-bottom: 4rem;
+            padding: 2rem;
+        }
+
+        .politicaUnion h3 {
+            margin-top: 6rem;
+            font-size: 2rem;
+            margin: 2rem;
+        }
+
+        .politicaUnion p {
+            margin: 2rem;
+            font-size: 1.5rem
+        }
+
+        .politicaUnion img {
+            width: 400px;
+            height: auto;
+            border-radius: 10px;
+        }
+
+        button {
+            border-radius: 15px;
+            margin-left: 3rem;
+            padding: 0.5rem;
+            background-color: white;
+        }
+
+        button:hover {
+            background-color: #1E3A5F;
+            color: white;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div id="header-container"></div>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            fetch('componentes/cabecera.html')
+                .then(response => {
+                    if (!response.ok) {
+                        throw new Error('Network response was not ok ' + response.statusText);
+                    }
+                    return response.text();
+                })
+                .then(data => {
+                    document.getElementById('header-container').innerHTML = data;
+                })
+                .catch(error => console.error('Error al cargar la cabecera:', error));
+        });
+    </script>
+    <section class="intro">
+        <h1>Desde Verden hasta mas allá del mapa...</h1>
+        <div>
+            <h2>Desde 1223</h2>
+            <p>Renn Farwind ha contribuido desde hace muchos siglos con productos que son conocidos en todo el mundo por
+                su calidad y autenticidad. Nuestros ingredientes son recolectados por expertos en criaturas mágicas y
+                plantas exóticas, y son procesados con técnicas ancestrales que han sido perfeccionadas a lo largo de
+                los siglos.</p>
+        </div>
+    </section>
+    <div class="principio">
+        <div class=iconoPrincipio>
+            <img src="/media/img/nosotros/sostenibilidadYetica.PNG" alt="Sostenibilidad y Ética">
+            <h5>SOSTENIBILIDAD Y ÉTICA</h5>
+        </div>
+        <div class="iconoPrincipio">
+            <img src="/media/img/nosotros/innovacion.png" alt="Innovación">
+            <h5>INNOVACIÓN</h5>
+        </div>
+        <div class="iconoPrincipio">
+            <img src="/media/img/nosotros/calidadYexcelencia.png" alt="Calidad y Excelencia">
+            <h5>CALIDAD Y EXCELENCIA</h5>
+        </div>
+        <div class="iconoPrincipio">
+            <img src="/media/img/nosotros/diversidad.webp" alt="Diversidad">
+            <h5>DIVERSIDAD</h5>
+        </div>
+    </div>
+
+    <div class="politicaUnionPadre">
+        <div class="politicaUnion">
+            <div>
+                <h3>La diversidad siempre ha sido parte de la política corporativa</h3>
+                <p>La diversidad no es solo una política moderna para Farwind, sino un principio arraigado en su
+                    historia desde sus inicios como mercader ambulante. Sus viajes le permitieron conocer y apreciar la
+                    riqueza de las diferentes culturas y razas del continente..</p>
+                <a href="/paginas/nosotros.html"><button type="button">Conoce los Propósitos corporativos</button></a>
+            </div>
+            <div>
+                <img src="/media/img/nosotros/reunion.png" alt="Reunión corporativa">
+            </div>
+        </div>
+        <div class="politicaUnion">
+            <div>
+                <h3>Verden: la cuna de nuestra historia y el origen de nuestros valores.</h3>
+                <p>Verden nos enseñó la importancia de la comunidad y la conexión con la naturaleza. Los fértiles campos
+                    y los bosques exuberantes de nuestra tierra natal nos inspiraron a adoptar prácticas sostenibles y a
+                    proteger la biodiversidad. Llevamos con orgullo el legado de Verden en cada aspecto de nuestro
+                    negocio.</p>
+                <a href="/paginas/nosotros.html"><button type="button">Conoce los Propósitos corporativos</button></a>
+            </div>
+        </div>
+    </div>
+
+    <div id="footer-container"></div>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            fetch('componentes/pie.html')
+                .then(response => {
+                    if (!response.ok) {
+                        throw new Error('Network response was not ok ' + response.statusText);
+                    }
+                    return response.text();
+                })
+                .then(data => {
+                    document.getElementById('footer-container').innerHTML = data;
+                })
+                .catch(error => console.error('Error al cargar el pie de página:', error));
+        });
+
+        document.getElementById('menu_btn').addEventListener('click', function () {
+            const navMenu = document.querySelector('nav ul');
+            navMenu.style.display = navMenu.style.display === 'flex' ? 'none' : 'flex';
+        });
+    </script>
+</body>
+
+</html>
